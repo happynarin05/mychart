@@ -1,22 +1,38 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>투자 전략별 백테스트 비교</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:920px;padding:clamp(12px,3vw,30px);font:15px/1.55 system-ui;color:#193445;word-break:keep-all;font-variant-numeric:tabular-nums}small,a,summary{color:#00766d}small{font-weight:750;letter-spacing:1px}h1{font-size:clamp(21px,4vw,30px);margin:5px 0}p,details{color:#516878;font-size:13px;margin:8px 0 16px}nav,section,header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}button,select{background:white;border:1px solid #cfdbdf;border-radius:9px;color:inherit;font:inherit;font-size:14px;padding:8px 11px;cursor:pointer}button[aria-pressed=true]{background:#096d64;color:white;border-color:#096d64}section{margin:14px 0;background:#f1f6f7;padding:13px;border-radius:12px;justify-content:space-between}input{accent-color:#00786e;width:100%;display:block}label{flex:1;min-width:150px}article{background:#103849;color:white;padding:18px;border-radius:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}strong{display:block;font-size:clamp(17px,3vw,24px)}h3{font-size:15px;margin:17px 0 4px}svg{width:100%;display:block}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e9ec}td:first-child,th:first-child{text-align:left}tr.on{background:#e6f6f1;color:#006a5e;font-weight:bold}summary{cursor:pointer}details{overflow:auto}#key{font-size:12px;display:flex;gap:12px;flex-wrap:wrap} @media(max-width:520px){td,th{font-size:11px;padding:8px 2px}button,select{font-size:12px;padding:7px}article{padding:12px}details table{min-width:430px}}@media print{button,input{display:none}article{color:black;border:1px solid}body{padding:0}}
-.dates{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px}.dates select{padding:8px 4px}#period{color:#00675f;font-weight:600}#prices{max-height:340px;overflow:auto}#prices th{position:sticky;top:0;background:white}@media(max-width:640px){section label{flex-basis:100%}.dates{justify-content:space-between;width:100%}}@media(max-width:405px){.dates div{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.dates select{flex:1}} </style>
+.dates{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px}.dates select{padding:8px 4px}#projection{border-left:3px solid #bf6818;padding:10px 12px;margin-bottom:14px;background:#fff7ea}#projection input{display:inline-block;width:5em}#projection p{margin:5px 0 0}#period{color:#00675f;font-weight:600}#prices{max-height:340px;overflow:auto}#prices th{position:sticky;top:0;background:white}@media(max-width:640px){section label{flex-basis:100%}.dates{justify-content:space-between;width:100%}}@media(max-width:405px){.dates div{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px}.dates select{flex:1}} </style>
 <header><h1>투자 전략별 백테스트 비교</h1><button id="reset">처음으로 ↺</button></header>
 <p>대학원 준비금을 먼저 떼어 뒀다면 얼마나 남았을까? 같은 날, 같은 금액으로 비교해 보세요.</p>
 <nav id="tabs"></nav>
-<section><label>월 납입액　<b id="amt"></b><input id="budget" type="range" min="10" max="100" step="5" value="50"></label><div class="dates"><div>시작 <select id="fy" aria-label="시작 연도"></select> <select id="fm" aria-label="시작 월"></select></div><div>종료 <select id="ty" aria-label="종료 연도"></select> <select id="tm" aria-label="종료 월"></select></div></div></section><p id="period"></p>
+<section><label>월 납입액　<b id="amt"></b><input id="budget" type="range" min="10" max="100" step="5" value="50"></label><div class="dates"><div>시작 <select id="fy" aria-label="시작 연도"></select> <select id="fm" aria-label="시작 월"></select></div><div>종료 <select id="ty" aria-label="종료 연도"></select> <select id="tm" aria-label="종료 월"></select></div></div></section><p id="period" aria-live="polite"></p>
+<div id="projection" hidden><label>미래 연 수익률 가정 <input id="annual" type="number" min="-20" max="20" step="0.5" value="5" aria-label="미래 연 수익률 가정"> %</label><p>2027년 1월부터 마지막 확인 종가에 같은 월 복리율을 적용합니다. 모든 종목에 동일한 가정을 쓰며 현금 이자는 0%입니다.</p></div>
 <article aria-live="polite" id="stats"></article><p id="desc"></p>
 <h3>누적 손익 추이 · 만원</h3><div id="key"></div><svg id="plot" role="img" aria-label="거래일별 평가자산에서 누적 납입금을 뺀 손익"></svg>
 <table><thead><tr><th>전략</th><th>평가자산(원)</th><th>잔여 현금(원)</th><th>손익률</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="fixed"></p>
 <details><summary>계산 방법과 거래일별 종가 보기</summary>
 <p>선택한 첫 달에 보유량 0으로 시작합니다. 매수일마다 납입한 뒤 당일 종가로 온주만 삽니다. 2026년 7~12월 안에서만 원기록과 비례 가정을 사용합니다. 그 외 기간에는 매월 네 종목에 각각 25%씩 배정하고 온주만 사는 가상 전략으로 대체합니다. 원기록은 실제 모의 수량을 그대로 적용합니다. 비례 가정은 매월 기록 수량 × 월 예산 ÷ 50만 원을 종목별로 내림합니다. 다른 전략은 매월 지정한 비율만큼 S&P500 ETF를 삽니다. 남는 돈은 재투자하지 않습니다.</p>
-<p>2020년 10월부터 각 월 마지막 거래일에 매수하고 종료 월의 매수일 종가로 평가합니다. 2026년 12월만 14일 매수 후 15일 종가로 평가합니다. 점 사이 간격은 관측 순서입니다. 손익률은 누적 손익 ÷ 총 납입액입니다. 이자·세금·수수료·분배금 제외. 모의 결과이며 미래 수익을 보장하지 않습니다.</p>
+<p>2020년 10월부터 각 월 마지막 거래일에 매수하고 종료 월의 매수일 종가로 평가합니다. 2026년 12월은 14일 매수 후 15일 종가를 사용합니다. 2027년 이후는 월말에 납입하며 차트의 연한 주황색 영역에 가정값을 표시합니다. 점 사이 간격은 관측 순서입니다. 손익률은 누적 손익 ÷ 총 납입액입니다. 이자·세금·수수료·분배금 제외. 모의 결과이며 미래 수익을 보장하지 않습니다.</p>
 <div id="prices"></div></details>
 <script>
 const D=[["20201030",[9260,9685,30140,56600],null],["20201130",[10045,10390,34685,66700],null],["20201230",[10260,10800,39500,81000],null],["20210129",[10555,11185,41125,82000],null],["20210226",[10840,11030,41705,82500],null],["20210331",[11320,11225,42185,81400],null],["20210430",[11740,11890,42295,81500],null],["20210531",[11780,11710,42760,80500],null],["20210630",[12210,12640,43895,80700],null],["20210730",[12695,13150,42485,78500],null],["20210831",[13245,13985,41985,76700],null],["20210930",[13105,13560,40195,74100],null],["20211029",[13445,14040,38825,69800],null],["20211130",[13785,14900,37430,71300],null],["20211230",[14350,15075,39870,78300],null],["20220128",[13200,13130,36250,73300],null],["20220228",[12990,12835,36605,72100],null],["20220331",[14085,14120,37080,69600],null],["20220429",[13490,12905,35510,67400],null],["20220531",[12945,12105,35440,67400],null],["20220630",[12350,11495,30875,57000],null],["20220729",[13370,12890,32385,61400],null],["20220831",[13485,12800,32230,59700],null],["20220930",[13130,12340,28275,53100],null],["20221031",[13895,12580,29965,59400],null],["20221130",[13105,11670,32075,62200],null],["20221229",[12035,10445,29595,55300],null],["20230131",[12395,11235,32155,61000],null],["20230228",[13215,12270,31905,60600],null],["20230331",[13235,12965,32690,64000],null],["20230428",[13830,13490,32625,65500],null],["20230531",[13905,14550,33970,71400],null],["20230630",[14540,15155,33960,72200],null],["20230731",[14580,15370,34635,69800],null],["20230831",[14955,15700,33575,66900],null],["20230927",[14495,15125,32875,68400],null],["20231031",[14005,14760,30660,66900],null],["20231130",[14715,15870,33955,72800],null],["20231228",[15465,16760,36170,78500],null],["20240131",[16340,17745,33830,72700],null],["20240229",[16865,18245,35835,73400],null],["20240329",[17890,18930,37950,82400],null],["20240430",[17590,18800,36650,77500],null],["20240531",[18065,19610,36010,73500],null],["20240628",[18890,20955,38545,81500],null],["20240731",[18765,20060,38125,83900],null],["20240830",[18665,19850,36300,74300],null],["20240930",[18690,19965,34720,61500],null],["20241031",[19870,21360,34085,59200],null],["20241129",[20880,22220,32640,54200],null],["20241230",[21905,24195,32060,53200],null],["20250131",[22010,24005,33445,52400],null],["20250228",[21360,23005,33780,54500],null],["20250331",[20315,21420,33865,57800],null],["20250430",[19565,21110,33935,55500],null],["20250530",[20235,22450,36140,56200],null],["20250630",[20825,23380,41700,59800],null],["20250731",[22120,25030,43925,71400],null],["20250829",[22430,25100,43200,69700],null],["20250930",[23235,26360,47635,83900],null],["20251031",[24280,28275,58145,107500],null],["20251128",[24960,28400,55650,100500],null],["20251230",[24750,28020,60895,119900],null],["20260130",[24675,28130,77305,160500],null],["20260227",[24565,27340,94120,216500],null],["20260331",[24345,26990,75430,167200],null],["20260430",[26160,30610,99905,220500],null],["20260529",[28300,34720,134815,317000],null],["20260630",[28640,35230,138580,334000],null],["20260731",[26545,30885,108820,262500],[8,2,1,0]],["20260831",[26130,30680,107615,260000],[5,1,0,1]],["20260930",[25825,31245,109545,269500],[8,2,1,0]],["20261030",[25310,29315,90800,220500],[9,2,1,0]],["20261130",[24185,27315,81665,191100],[7,1,0,1]],["20261214",[23300,26560,79655,175200],[9,3,1,0]],["20261215",[23460,26750,77510,172000],[0,0,0,0]]], $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR'), date=d=>d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6), names=['원기록','S&P500','준비금 40%','현금 저축'], colors=['#6454bc','#00786c','#bf6818','#607685'];
 const end=D.length-2,start=end-5,months=D.slice(0,-1).map(r=>r[0].slice(0,6));
+const lastYear=Number(months[end].slice(0,4))+100;
+const pad=n=>String(n).padStart(2,'0');
+for(let year=2027;year<=lastYear;year++){
+ for(let month=1;month<=12;month++)months.push(String(year)+pad(month));
+}
+function projectedRows(a,b,annual){
+ return months.slice(Math.max(a,end+1),b+1).map(ym=>{
+  const year=Number(ym.slice(0,4)),month=Number(ym.slice(4));
+  const elapsed=(year-2027)*12+month;
+  const factor=(1+annual/100)**(elapsed/12);
+  const prices=D.at(-1)[1].map(price=>Math.max(1,Math.round(price*factor)));
+  return [ym+pad(new Date(Date.UTC(year,month,0)).getUTCDate()),prices,null];
+ });
+}
+function compareAsSimulation(a,b){return a<start||b>end}
 let active=2;
 function index(k){return months.indexOf($(k+'y').value+$(k+'m').value)}
 function options(id,ls,unit){$(id).innerHTML=ls.map(x=>'<option value="'+x+'">'+Number(x)+unit+'</option>').join('')}
@@ -31,33 +47,39 @@ for(let k of ['f','t']){
  if(index('f')>index('t'))setDate(k==='f'?'t':'f',months[index(k)]);
  draw()}
 }
-function calc(k,a,b,m){
+function calc(k,a,b,m,annual=5){
  let cash=0,h=[0,0,0,0],paid=0,line=[];
- for(let [d,p,q] of D.slice(a,b===end?D.length:b+1)){
+ const observed=a<=end?D.slice(a,b>=end?D.length:b+1):[];
+ const future=b>end?projectedRows(a,b,annual):[];
+ for(let [d,p,q] of [...observed,...future]){
  if(d!=='20261215'){
  paid+=m;cash+=m;
- p.forEach((v,i)=>{let n=k===0?(a<start?Math.floor(m/4/v):Math.floor(q[i]*m/500000)):i?0:Math.floor(m*[0,1,.6,0][k]/v);cash-=n*v;h[i]+=n})}
+ p.forEach((v,i)=>{let n=k===0?(compareAsSimulation(a,b)?Math.floor(m/4/v):Math.floor(q[i]*m/500000)):i?0:Math.floor(m*[0,1,.6,0][k]/v);cash-=n*v;h[i]+=n})}
  let value=cash+h.reduce((s,n,i)=>s+n*p[i],0);line.push([date(d),value-paid])}
  let gain=line.at(-1)[1];return {cash,paid,gain,total:paid+gain,rate:(100*gain/paid).toFixed(2)+'%',line}
 }
 function draw(){
- let a=index('f'),b=index('t'),m=+$('budget').value*10000,R=names.map((_,k)=>calc(k,a,b,m)),r=R[active],N=names.slice();
- N[0]=a<start?'균등 배분':m!==500000?'비례 가정':a!==start||b!==end?'기록 일부':'원기록';
- $('period').textContent=date(D[a][0])+' ~ '+date(D[b===end?end+1:b][0])+' · '+(b-a+1)+'회 납입'+(a<start?' ｜ 원기록 범위 밖의 달이 있어 전 기간을 가상 전략으로 비교합니다.':'');
+ let a=index('f'),b=index('t'),m=+$('budget').value*10000,annual=Math.max(-20,Math.min(20,$('annual').valueAsNumber||0)),R=names.map((_,k)=>calc(k,a,b,m,annual)),r=R[active],N=names.slice();
+ N[0]=compareAsSimulation(a,b)?'균등 배분':m!==500000?'비례 가정':a!==start||b!==end?'기록 일부':'원기록';
+ $('projection').hidden=b<=end;
+ const mode=b<=end?'과거 종가':a>end?'미래 시뮬레이션':'과거 종가 + 미래 시뮬레이션';
+ $('period').textContent=r.line[0][0]+' ~ '+r.line.at(-1)[0]+' · '+(b-a+1)+'회 납입 ｜ '+mode;
  $('amt').textContent=m/10000+'만 원';$('tabs').innerHTML=N.map((n,i)=>'<button aria-pressed="'+(i===active)+'" onclick="active='+i+';draw()">'+n+'</button>').join('');
  $('stats').innerHTML=[N[active]+' 평가자산','현금 대비 손익','남은 현금'].map((n,i)=>'<div>'+n+'<strong>'+fmt([r.total,r.gain,r.cash][i])+'원</strong></div>').join('');
- $('desc').textContent='총 납입 '+fmt(r.paid)+'원 · '+[(a<start?'매월 네 종목에 25%씩 배정합니다.':m===500000?'해당 월의 모의 매수 수량을 그대로 적용합니다.':'기록 수량을 예산 비율로 조정해 소수점 이하는 버립니다.'),'매월 전액으로 TIGER 미국S&P500을 살 수 있는 만큼 매수합니다.','매월 40%를 따로 두고 60%로 TIGER 미국S&P500을 매수합니다.','이자 없이 전액을 현금으로 보관합니다.'][active]+' 준비금 100만 원 목표 '+(r.cash>=1000000?'달성':fmt(1000000-r.cash)+'원 부족');
+ $('desc').textContent='총 납입 '+fmt(r.paid)+'원 · '+[(compareAsSimulation(a,b)?'매월 네 종목에 25%씩 배정합니다.':m===500000?'해당 월의 모의 매수 수량을 그대로 적용합니다.':'기록 수량을 예산 비율로 조정해 소수점 이하는 버립니다.'),'매월 전액으로 TIGER 미국S&P500을 살 수 있는 만큼 매수합니다.','매월 40%를 따로 두고 60%로 TIGER 미국S&P500을 매수합니다.','이자 없이 전액을 현금으로 보관합니다.'][active]+' 준비금 100만 원 목표 '+(r.cash>=1000000?'달성':fmt(1000000-r.cash)+'원 부족');
  $('rows').innerHTML=R.map((v,i)=>'<tr class="'+(active===i?'on':'')+'"><td>'+N[i]+'</td><td>'+fmt(v.total)+'</td><td>'+fmt(v.cash)+'</td><td>'+v.rate+'</td></tr>').join('');
  $('key').innerHTML=N.map((n,i)=>'<span style="color:'+colors[i]+'">'+(i===active?'◆ ':'● ')+n+'</span>').join('');
  let W=Math.max(300,$('plot').clientWidth),vals=R.flatMap(v=>v.line.map(z=>z[1])),lo=Math.min(...vals,-1000),hi=Math.max(0,...vals),x=i=>r.line.length===1?W/2:46+i*(W-72)/(r.line.length-1),y=v=>16+122*(hi-v)/(hi-lo);
  $('plot').setAttribute('viewBox','0 0 '+W+' 175');
- let g=[hi,(lo+hi)/2,lo].map(v=>'<path stroke="#dde6ea" d="M42 '+y(v)+'H'+W+'"/><text x="37" text-anchor="end" y="'+(y(v)+4)+'">'+(v/10000).toFixed(Math.abs(v)>999999?0:1)+'</text>').join('');
+ const boundary=end-a+2;
+ let shade=b>end?'<rect x="'+(a>end?42:(x(boundary-1)+x(boundary))/2)+'" y="16" width="'+(W-(a>end?42:(x(boundary-1)+x(boundary))/2))+'" height="122" fill="#fff3dd"/>':'';
+ let g=shade+[hi,(lo+hi)/2,lo].map(v=>'<path stroke="#dde6ea" d="M42 '+y(v)+'H'+W+'"/><text x="37" text-anchor="end" y="'+(y(v)+4)+'">'+(v/10000).toFixed(Math.abs(v)>999999?0:1)+'</text>').join('');
  let ticks=Math.min(r.line.length,Math.max(2,Math.floor((W-45)/54)));
- for(let j=0;j<ticks;j++){let i=Math.round(j*(r.line.length-1)/Math.max(1,ticks-1)),d=r.line[i][0];g+='<text text-anchor="middle" x="'+x(i)+'" y="162">'+(r.line.length<=7&&a>=start?d.slice(5):d.slice(2,7))+'</text>'}
- R.map((v,i)=>i).sort((i,j)=>(i===active)-(j===active)).forEach(i=>{let L=R[i].line;g+='<g fill="'+colors[i]+'" opacity="'+(active===i?1:.58)+'"><polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===active?3.5:1.8)+'" points="'+L.map((z,j)=>x(j)+','+y(z[1])).join(' ')+'"/>'+L.map(([d,v],j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+(i===active?4:2.5)+'"><title>'+d+' '+N[i]+' '+fmt(v)+'원</title></circle>').join('')+'</g>'});
+ for(let j=0;j<ticks;j++){let i=Math.round(j*(r.line.length-1)/Math.max(1,ticks-1)),d=r.line[i][0];g+='<text text-anchor="middle" x="'+x(i)+'" y="162">'+(r.line.length<=7&&a>=start&&b<=end?d.slice(5):d.slice(0,7))+'</text>'}
+ R.map((v,i)=>i).sort((i,j)=>(i===active)-(j===active)).forEach(i=>{let L=R[i].line;g+='<g fill="'+colors[i]+'" opacity="'+(active===i?1:.58)+'"><polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===active?3.5:1.8)+'" points="'+L.map((z,j)=>x(j)+','+y(z[1])).join(' ')+'"/>'+L.map(([d,v],j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+(i===active?4:2.5)+'"><title>'+d+(Number(d.slice(0,4))>=2027?' · 미래 가정':'')+' '+N[i]+' '+fmt(v)+'원</title></circle>').join('')+'</g>'});
  $('plot').innerHTML='<g font-size="10" fill="#526976">'+g+'</g>';
  let f=calc(0,start,end,500000);$('fixed').textContent='고정 원기록 · 2026년 7~12월 월 50만 원, 모의 매수 18건 ｜ 12.15 평가 '+fmt(f.total)+'원 · 현금 '+fmt(f.cash)+'원 · '+f.rate+'. 선택 조건과 별도로 유지합니다. 노션 실시간 평가와 기준일이 다릅니다.'
 }
 $('prices').innerHTML='<table><tr><th>일자</th>'+['360750','367380','069500','005930'].map((s,i)=>'<th><a target="_blank" rel="noopener" href="https://m.stock.naver.com/domestic/stock/'+s+'/price">'+['TIGER S&P500','ACE 나스닥100','KODEX 200','삼성전자'][i]+'</a></th>').join('')+'</tr>'+D.map(([d,p])=>'<tr><td>'+date(d)+'</td>'+p.map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('')+'</table>출처 · 네이버 증권 일별 종가(원), 2020.10~2026.12. 2026.12.15는 평가 전용.';
-$('budget').oninput=draw;window.onresize=draw;$('reset').onclick=()=>{active=2;$('budget').value=50;setDate('f',months[start]);setDate('t',months[end]);draw()};$('reset').onclick()
+$('budget').oninput=draw;$('annual').oninput=draw;$('annual').onchange=()=>{const input=$('annual');input.value=Math.max(-20,Math.min(20,input.valueAsNumber||0));draw()};window.onresize=draw;$('reset').onclick=()=>{active=2;$('budget').value=50;$('annual').value=5;setDate('f',months[start]);setDate('t',months[end]);draw()};$('reset').onclick()
 </script></html>
