@@ -1,22 +1,22 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>�ъ옄 �꾨왂蹂� 諛깊뀒�ㅽ듃 鍮꾧탳</title>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>투자 전략별 백테스트 비교</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:920px;padding:clamp(12px,3vw,30px);font:15px/1.55 system-ui;color:#193445;word-break:keep-all;font-variant-numeric:tabular-nums}small,a,summary{color:#00766d}small{font-weight:750;letter-spacing:1px}h1{font-size:clamp(21px,4vw,30px);margin:5px 0}p,details{color:#516878;font-size:13px;margin:8px 0 16px}nav,section,header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}button,select{background:white;border:1px solid #cfdbdf;border-radius:9px;color:inherit;font:inherit;font-size:14px;padding:8px 11px;cursor:pointer}button[aria-pressed=true]{background:#096d64;color:white;border-color:#096d64}section{margin:14px 0;background:#f1f6f7;padding:13px;border-radius:12px;justify-content:space-between}input{accent-color:#00786e;width:100%;display:block}label{flex:1;min-width:150px}article{background:#103849;color:white;padding:18px;border-radius:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}strong{display:block;font-size:clamp(17px,3vw,24px)}h3{font-size:15px;margin:17px 0 4px}svg{width:100%;display:block}table{width:100%;border-collapse:collapse;font-size:14px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid #e0e9ec}td:first-child,th:first-child{text-align:left}tr.on{background:#e6f6f1;color:#006a5e;font-weight:bold}summary{cursor:pointer}details{overflow:auto}#key{font-size:12px;display:flex;gap:12px;flex-wrap:wrap} @media(max-width:520px){td,th{font-size:11px;padding:8px 2px}button,select{font-size:12px;padding:7px}article{padding:12px}details table{min-width:430px}}@media print{button,input{display:none}article{color:black;border:1px solid}body{padding:0}}
 </style>
-<header><small>MY TRADING LOG��/��03</small><button id="reset">泥섏쓬�쇰줈 ��</button></header>
-<h1>�ъ옄 �꾨왂蹂� 諛깊뀒�ㅽ듃 鍮꾧탳</h1>
-<p>���숈썝 以�鍮꾧툑�� 癒쇱� �쇱뼱 ���ㅻ㈃ �쇰쭏�� �⑥븯�꾧퉴? 媛숈� ��, 媛숈� 湲덉븸�쇰줈 鍮꾧탳�� 蹂댁꽭��.</p>
+<header><small>MY TRADING LOG　/　03</small><button id="reset">처음으로 ↺</button></header>
+<h1>투자 전략별 백테스트 비교</h1>
+<p>대학원 준비금을 먼저 떼어 뒀다면 얼마나 남았을까? 같은 날, 같은 금액으로 비교해 보세요.</p>
 <nav id="tabs"></nav>
-<section><label>�� �⑹엯�▲��<b id="amt"></b><input id="budget" type="range" min="10" max="100" step="5" value="50"></label><div>2026�꾠��<select id="from" aria-label="�쒖옉 ��"></select> ~ <select id="to" aria-label="醫낅즺 ��"></select></div></section>
+<section><label>월 납입액　<b id="amt"></b><input id="budget" type="range" min="10" max="100" step="5" value="50"></label><div>2026년　<select id="from" aria-label="시작 월"></select> ~ <select id="to" aria-label="종료 월"></select></div></section>
 <article aria-live="polite" id="stats"></article><p id="desc"></p>
-<h3>�꾩쟻 �먯씡 異붿씠 쨌 留뚯썝</h3><div id="key"></div><svg id="plot" role="img" aria-label="嫄곕옒�쇰퀎 �됯��먯궛�먯꽌 �꾩쟻 �⑹엯湲덉쓣 類� �먯씡"></svg>
-<table><thead><tr><th>�꾨왂</th><th>�됯��먯궛(��)</th><th>�붿뿬 �꾧툑(��)</th><th>�먯씡瑜�</th></tr></thead><tbody id="rows"></tbody></table>
+<h3>누적 손익 추이 · 만원</h3><div id="key"></div><svg id="plot" role="img" aria-label="거래일별 평가자산에서 누적 납입금을 뺀 손익"></svg>
+<table><thead><tr><th>전략</th><th>평가자산(원)</th><th>잔여 현금(원)</th><th>손익률</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="fixed"></p>
-<details><summary>怨꾩궛 諛⑸쾿怨� 嫄곕옒�쇰퀎 醫낃� 蹂닿린</summary>
-<p>�좏깮�� 泥� �ъ뿉 蹂댁쑀�� 0�쇰줈 �쒖옉�⑸땲��. 留ㅼ닔�쇰쭏�� �⑹엯�� �� �뱀씪 醫낃�濡� �⑥＜留� �쎈땲��. �먭린濡앹� �ㅼ젣 紐⑥쓽 �섎웾�� 洹몃�濡� �곸슜�⑸땲��. 鍮꾨� 媛��뺤� 留ㅼ썡 湲곕줉 �섎웾 횞 �� �덉궛 첨 50留� �먯쓣 醫낅ぉ蹂꾨줈 �대┝�⑸땲��. �ㅻⅨ �꾨왂�� 留ㅼ썡 吏��뺥븳 鍮꾩쑉留뚰겮 S&P500 ETF瑜� �쎈땲��. �⑤뒗 �덉� �ы닾�먰븯吏� �딆뒿�덈떎.</p>
-<p>12�� �ы븿 �� 12�� 15�� 醫낃�, 洹� �몄뿉�� 留덉�留� �좏깮 �붿쓽 留ㅼ닔�� 醫낃�濡� �됯��⑸땲��. �� �ъ씠 媛꾧꺽�� 愿�痢� �쒖꽌�낅땲��. �먯씡瑜좎� �꾩쟻 �먯씡 첨 珥� �⑹엯�≪엯�덈떎. �댁옄쨌�멸툑쨌�섏닔猷뙿룸텇諛곌툑 �쒖쇅. �④린 紐⑥쓽 寃곌낵�대ŉ 誘몃옒 �섏씡�� 蹂댁옣�섏� �딆뒿�덈떎.</p>
+<details><summary>계산 방법과 거래일별 종가 보기</summary>
+<p>선택한 첫 달에 보유량 0으로 시작합니다. 매수일마다 납입한 뒤 당일 종가로 온주만 삽니다. 원기록은 실제 모의 수량을 그대로 적용합니다. 비례 가정은 매월 기록 수량 × 월 예산 ÷ 50만 원을 종목별로 내림합니다. 다른 전략은 매월 지정한 비율만큼 S&P500 ETF를 삽니다. 남는 돈은 재투자하지 않습니다.</p>
+<p>12월 포함 시 12월 15일 종가, 그 외에는 마지막 선택 월의 매수일 종가로 평가합니다. 점 사이 간격은 관측 순서입니다. 손익률은 누적 손익 ÷ 총 납입액입니다. 이자·세금·수수료·분배금 제외. 단기 모의 결과이며 미래 수익을 보장하지 않습니다.</p>
 <div id="prices"></div></details>
 <script>
-const D=[["20260731", [26545, 30885, 108820, 262500], [8, 2, 1, 0]], ["20260831", [26130, 30680, 107615, 260000], [5, 1, 0, 1]], ["20260930", [25825, 31245, 109545, 269500], [8, 2, 1, 0]], ["20261030", [25310, 29315, 90800, 220500], [9, 2, 1, 0]], ["20261130", [24185, 27315, 81665, 191100], [7, 1, 0, 1]], ["20261214", [23300, 26560, 79655, 175200], [9, 3, 1, 0]], ["20261215", [23460, 26750, 77510, 172000], [0, 0, 0, 0]]], $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR'), date=d=>d.slice(4,6)+'.'+d.slice(6), names=['�먭린濡�','S&P500','以�鍮꾧툑 40%','�꾧툑 ��異�'], colors=['#6454bc','#00786c','#bf6818','#607685'];
+const D=[["20260731", [26545, 30885, 108820, 262500], [8, 2, 1, 0]], ["20260831", [26130, 30680, 107615, 260000], [5, 1, 0, 1]], ["20260930", [25825, 31245, 109545, 269500], [8, 2, 1, 0]], ["20261030", [25310, 29315, 90800, 220500], [9, 2, 1, 0]], ["20261130", [24185, 27315, 81665, 191100], [7, 1, 0, 1]], ["20261214", [23300, 26560, 79655, 175200], [9, 3, 1, 0]], ["20261215", [23460, 26750, 77510, 172000], [0, 0, 0, 0]]], $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('ko-KR'), date=d=>d.slice(4,6)+'.'+d.slice(6), names=['원기록','S&P500','준비금 40%','현금 저축'], colors=['#6454bc','#00786c','#bf6818','#607685'];
 let active=2;
 function calc(k,a,b,m){
  let cash=0,h=[0,0,0,0],paid=0,line=[];
@@ -29,22 +29,22 @@ function calc(k,a,b,m){
 }
 function draw(){
  let a=+$('from').value,b=+$('to').value,m=+$('budget').value*10000,R=names.map((_,k)=>calc(k,a,b,m)),r=R[active],N=names.slice();
- N[0]=m!==500000?'鍮꾨� 媛���':a||b!==5?'湲곕줉 �쇰�':'�먭린濡�';
- $('amt').textContent=m/10000+'留� ��';$('tabs').innerHTML=N.map((n,i)=>'<button aria-pressed="'+(i===active)+'" onclick="active='+i+';draw()">'+n+'</button>').join('');
- $('stats').innerHTML=[N[active]+' �됯��먯궛','�꾧툑 ��鍮� �먯씡','�⑥� �꾧툑'].map((n,i)=>'<div>'+n+'<strong>'+fmt([r.total,r.gain,r.cash][i])+'��</strong></div>').join('');
- $('desc').textContent='珥� �⑹엯 '+fmt(r.paid)+'�� 쨌 '+[(m===500000?'�대떦 �붿쓽 紐⑥쓽 留ㅼ닔 �섎웾�� 洹몃�濡� �곸슜�⑸땲��.':'湲곕줉 �섎웾�� �덉궛 鍮꾩쑉濡� 議곗젙�� �뚯닔�� �댄븯�� 踰꾨┰�덈떎.'),'留ㅼ썡 �꾩븸�쇰줈 TIGER 誘멸뎅S&P500�� �� �� �덈뒗 留뚰겮 留ㅼ닔�⑸땲��.','留ㅼ썡 40%瑜� �곕줈 �먭퀬 60%濡� TIGER 誘멸뎅S&P500�� 留ㅼ닔�⑸땲��.','�댁옄 �놁씠 �꾩븸�� �꾧툑�쇰줈 蹂닿��⑸땲��.'][active]+' 以�鍮꾧툑 100留� �� 紐⑺몴 '+(r.cash>=1000000?'�ъ꽦':fmt(1000000-r.cash)+'�� 遺�議�');
+ N[0]=m!==500000?'비례 가정':a||b!==5?'기록 일부':'원기록';
+ $('amt').textContent=m/10000+'만 원';$('tabs').innerHTML=N.map((n,i)=>'<button aria-pressed="'+(i===active)+'" onclick="active='+i+';draw()">'+n+'</button>').join('');
+ $('stats').innerHTML=[N[active]+' 평가자산','현금 대비 손익','남은 현금'].map((n,i)=>'<div>'+n+'<strong>'+fmt([r.total,r.gain,r.cash][i])+'원</strong></div>').join('');
+ $('desc').textContent='총 납입 '+fmt(r.paid)+'원 · '+[(m===500000?'해당 월의 모의 매수 수량을 그대로 적용합니다.':'기록 수량을 예산 비율로 조정해 소수점 이하는 버립니다.'),'매월 전액으로 TIGER 미국S&P500을 살 수 있는 만큼 매수합니다.','매월 40%를 따로 두고 60%로 TIGER 미국S&P500을 매수합니다.','이자 없이 전액을 현금으로 보관합니다.'][active]+' 준비금 100만 원 목표 '+(r.cash>=1000000?'달성':fmt(1000000-r.cash)+'원 부족');
  $('rows').innerHTML=R.map((v,i)=>'<tr class="'+(active===i?'on':'')+'"><td>'+N[i]+'</td><td>'+fmt(v.total)+'</td><td>'+fmt(v.cash)+'</td><td>'+v.rate+'</td></tr>').join('');
- $('key').innerHTML=N.map((n,i)=>'<span style="color:'+colors[i]+'">'+(i===active?'�� ':'�� ')+n+'</span>').join('');
+ $('key').innerHTML=N.map((n,i)=>'<span style="color:'+colors[i]+'">'+(i===active?'◆ ':'● ')+n+'</span>').join('');
  let W=Math.max(300,$('plot').clientWidth),vals=R.flatMap(v=>v.line.map(z=>z[1])),lo=Math.min(...vals,-1000),hi=Math.max(0,...vals),x=i=>r.line.length===1?W/2:46+i*(W-68)/(r.line.length-1),y=v=>16+122*(hi-v)/(hi-lo);
  $('plot').setAttribute('viewBox','0 0 '+W+' 175');
  let g=[hi,(lo+hi)/2,lo].map(v=>'<path stroke="#dde6ea" d="M42 '+y(v)+'H'+W+'"/><text x="37" text-anchor="end" y="'+(y(v)+4)+'">'+(v/10000).toFixed(1)+'</text>').join('');
  r.line.forEach(([d],i)=>g+='<text text-anchor="middle" x="'+x(i)+'" y="162">'+d+'</text>');
- R.map((v,i)=>i).sort((i,j)=>(i===active)-(j===active)).forEach(i=>{let L=R[i].line;g+='<g fill="'+colors[i]+'" opacity="'+(active===i?1:.58)+'"><polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===active?3.5:1.8)+'" points="'+L.map((z,j)=>x(j)+','+y(z[1])).join(' ')+'"/>'+L.map(([d,v],j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+(i===active?4:2.5)+'"><title>'+d+' '+N[i]+' '+fmt(v)+'��</title></circle>').join('')+'</g>'});
+ R.map((v,i)=>i).sort((i,j)=>(i===active)-(j===active)).forEach(i=>{let L=R[i].line;g+='<g fill="'+colors[i]+'" opacity="'+(active===i?1:.58)+'"><polyline fill="none" stroke="'+colors[i]+'" stroke-width="'+(i===active?3.5:1.8)+'" points="'+L.map((z,j)=>x(j)+','+y(z[1])).join(' ')+'"/>'+L.map(([d,v],j)=>'<circle cx="'+x(j)+'" cy="'+y(v)+'" r="'+(i===active?4:2.5)+'"><title>'+d+' '+N[i]+' '+fmt(v)+'원</title></circle>').join('')+'</g>'});
  $('plot').innerHTML='<g font-size="10" fill="#526976">'+g+'</g>';
- let f=calc(0,0,5,500000);$('fixed').textContent='怨좎젙 �먭린濡� 쨌 7~12�� �� 50留� ��, 紐⑥쓽 留ㅼ닔 18嫄� 節� 12.15 �됯� '+fmt(f.total)+'�� 쨌 �꾧툑 '+fmt(f.cash)+'�� 쨌 '+f.rate+'. �덉궛 蹂�寃� �� 鍮꾨� 媛��뺣쭔 �곸슜�섎ŉ �먭린濡앹� �좎��⑸땲��. �몄뀡 �ㅼ떆媛� �됯��� 湲곗��쇱씠 �ㅻ쫭�덈떎.'
+ let f=calc(0,0,5,500000);$('fixed').textContent='고정 원기록 · 7~12월 월 50만 원, 모의 매수 18건 ｜ 12.15 평가 '+fmt(f.total)+'원 · 현금 '+fmt(f.cash)+'원 · '+f.rate+'. 예산 변경 시 비례 가정만 적용하며 원기록은 유지합니다. 노션 실시간 평가와 기준일이 다릅니다.'
 }
-for(let id of ['from','to'])$(id).innerHTML=D.slice(0,6).map((_,i)=>'<option value="'+i+'">'+(7+i)+'��</option>').join('');
-$('prices').innerHTML='<table><tr><th>�쇱옄</th>'+['360750','367380','069500','005930'].map((s,i)=>'<th><a target="_blank" rel="noopener" href="https://m.stock.naver.com/domestic/stock/'+s+'/price">'+['TIGER S&P500','ACE �섏뒪��100','KODEX 200','�쇱꽦�꾩옄'][i]+'</a></th>').join('')+'</tr>'+D.map(([d,p])=>'<tr><td>'+date(d)+'</td>'+p.map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('')+'</table>異쒖쿂 쨌 �ㅼ씠踰� 利앷텒 �쇰퀎 醫낃�(��), 2026��. 12.15�� �됯� �꾩슜.';
+for(let id of ['from','to'])$(id).innerHTML=D.slice(0,6).map((_,i)=>'<option value="'+i+'">'+(7+i)+'월</option>').join('');
+$('prices').innerHTML='<table><tr><th>일자</th>'+['360750','367380','069500','005930'].map((s,i)=>'<th><a target="_blank" rel="noopener" href="https://m.stock.naver.com/domestic/stock/'+s+'/price">'+['TIGER S&P500','ACE 나스닥100','KODEX 200','삼성전자'][i]+'</a></th>').join('')+'</tr>'+D.map(([d,p])=>'<tr><td>'+date(d)+'</td>'+p.map(v=>'<td>'+fmt(v)+'</td>').join('')+'</tr>').join('')+'</table>출처 · 네이버 증권 일별 종가(원), 2026년. 12.15는 평가 전용.';
 $('from').onchange=()=>{if(+$('from').value>+$('to').value)$('to').value=$('from').value;draw()};
 $('to').onchange=()=>{if(+$('from').value>+$('to').value)$('from').value=$('to').value;draw()};
 $('budget').oninput=draw;window.onresize=draw;$('reset').onclick=()=>{active=2;$('budget').value=50;$('from').value=0;$('to').value=5;draw()};$('reset').onclick()
